@@ -65,15 +65,7 @@ export default function Footer() {
 
         </div>
 
-        {/* NEWSLETTER */}
-        <div className="border-t border-gray-800 mt-10 pt-8 text-center">
-          <h3 className="text-2xl font-bold mb-3">Stay Updated 📰</h3>
-          <p className="text-gray-400 mb-5">Subscribe for latest news and updates.</p>
-          <div className="flex justify-center flex-wrap gap-3">
-            <input type="email" placeholder="Enter your email" className="px-5 py-3 rounded-lg text-black w-72" />
-            <button className="bg-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">Subscribe</button>
-          </div>
-        </div>
+         
 
         {/* COPYRIGHT */}
         <div className="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500">
