@@ -109,7 +109,7 @@ export default function ProfilePage() {
                 required
               />
             </div>
-            <button type="submit" disabled={loading} className="btn-primary bg-indigo-600 hover:bg-indigo-700 w-full text-white font-semibold py-2 px-4 rounded-lg transition-colors">
+            <button type="submit" disabled={loading} className="btn-primary bg-slate-900 hover:bg-indigo-700 w-full text-white font-semibold py-2 px-4 rounded-lg transition-colors">
               {loading ? 'Updating…' : 'Update Password'}
             </button>
           </form>
