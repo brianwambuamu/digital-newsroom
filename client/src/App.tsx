@@ -15,9 +15,13 @@ import DashboardHome from './pages/dashboard/DashboardHome';
 import NewsListPage from './pages/dashboard/NewsListPage';
 import CreateNewsPage from './pages/dashboard/CreateNewsPage';
 import EditNewsPage from './pages/dashboard/EditNewsPage';
+import SingleNewsDetailsPage from './pages/SingleNewsDetailsPage';
 import ReportersPage from './pages/dashboard/ReportersPage';
 import CategoriesPage from './pages/dashboard/CategoriesPage';
 import ProfilePage from './pages/dashboard/ProfilePage';
+
+//search
+import SearchResultsPage from './pages/dashboard/SearchResultsPage';
 
 function PrivateRoute({ children, adminOnly = false }: { children: React.ReactNode; adminOnly?: boolean }) {
   const { user, loading } = useAuth();
@@ -38,6 +42,8 @@ export default function App() {
           <Route path="/category/:slug" element={<CategoryPage />} />
           <Route path="/login" element={<LoginPage />} />
 
+          <Route path="/search" element={<SearchResultsPage />} />
+          <Route path="/news/:id" element={<SingleNewsDetailsPage />} />
           {/* Protected Dashboard */}
           <Route
             path="/dashboard"

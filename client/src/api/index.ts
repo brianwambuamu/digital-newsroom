@@ -31,6 +31,7 @@ export const getNews = (params?: {
   breaking?: boolean;
   page?: number;
   limit?: number;
+  search?: string; // Added optional search query parameter type definition
 }) => api.get<NewsListResponse>('/news', { params }).then(r => r.data);
 
 export const getBreakingNews = () =>
@@ -55,6 +56,12 @@ export const toggleBreaking = (id: string, is_breaking: boolean) =>
   api.patch(`/news/${id}/breaking`, { is_breaking }).then(r => r.data);
 
 export const deleteNews = (id: string) => api.delete(`/news/${id}`);
+
+// 💡 FIXED: Converted to run safely through your standard unified Axios client instance
+// If your backend returns an envelope wrapper array structure (NewsListResponse instead of raw NewsArticle[]),
+// we parse out '.articles' fallback values appropriately inside the frontend page state listener.
+export const searchNews = (query: string) =>
+  api.get('/news', { params: { search: query } }).then(r => r.data);
 
 // USERS (admin)
 export const getReporters = () => api.get<User[]>('/users').then(r => r.data);

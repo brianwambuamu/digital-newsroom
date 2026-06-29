@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar';
 import NewsCard from '../components/NewsCard';
 import { getNews } from '../api';
 import type { NewsArticle } from '../types';
+import Footer from '../components/Footer';
 
 export default function CategoryPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -48,6 +49,8 @@ export default function CategoryPage() {
           </div>
         )}
       </main>
+      <Footer />
     </div>
+    
   );
 }

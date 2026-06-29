@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import BreakingTicker from '../components/BreakingTicker';
 import NewsCard from '../components/NewsCard';
+import Footer from '../components/Footer';
 import { getNews } from '../api';
 import type { NewsArticle } from '../types';
 
-export default function HomePage() {
+export default function HomePage () {
   const [articles, setArticles] = useState<NewsArticle[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -54,23 +56,86 @@ export default function HomePage() {
             {/* Divider */}
             {rest.length > 0 && (
               <>
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="h-0.5 flex-1 bg-gray-200" />
-                  <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">More Stories</span>
-                  <span className="h-0.5 flex-1 bg-gray-200" />
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                  {rest.map(a => <NewsCard key={a.id} article={a} />)}
-                </div>
+                {/* 💡 Elegant Section Header with Right-Aligned Accent Line */}
+<div className="flex items-baseline gap-4 mb-8 mt-12">
+  <div className="relative pb-2">
+    <h2 className="text-xl font-serif font-black text-gray-900 tracking-tight sm:text-2xl">
+      More Stories
+    </h2>
+    {/* Animated accent underline under the heading */}
+    <span className="absolute bottom-0 left-0 w-12 h-1 bg-red-600 rounded-full" />
+  </div>
+  <span className="h-[1px] flex-grow bg-gradient-to-r from-gray-200 via-gray-100 to-transparent" />
+</div>
+
+{/* 💡 Fancy Masonry-Inspired Interactive Grid */}
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+  {rest.map((a) => (
+    <Link 
+      key={a.id} 
+      to={`/news/${a.id}`} 
+      className="group flex flex-col bg-white border border-gray-100 rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_24px_-10px_rgba(0,0,0,0.08)]"
+    >
+      {/* Image Wrap Container with zoom effect */}
+      {a.image_url ? (
+        <div className="w-full h-44 overflow-hidden bg-gray-50 relative">
+          <img 
+            src={a.image_url} 
+            alt={a.title} 
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" 
+          />
+          {/* Subtle overlay gradient over the image */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+        </div>
+      ) : (
+        /* Fallback if no image exists to keep alignment clean */
+        <div className="w-full h-44 bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center text-gray-300">
+          <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+        </div>
+      )}
+
+      {/* Content Meta Details Wrapper */}
+      <div className="p-4 flex flex-col flex-1 justify-between">
+        <div>
+          {/* Category Pill Tag */}
+          <span className="inline-block text-[10px] font-extrabold tracking-widest text-red-600 uppercase mb-2">
+            {a.category_name || "General"}
+          </span>
+
+          {/* Headline Title */}
+          <h3 className="font-sans font-bold text-sm text-gray-900 leading-snug group-hover:text-red-600 transition-colors line-clamp-2 duration-200">
+            {a.title}
+          </h3>
+
+          {/* Optional: Short Summary Snip */}
+          {a.summary && (
+            <p className="text-xs text-gray-500 mt-2 line-clamp-2 leading-relaxed font-normal">
+              {a.summary}
+            </p>
+          )}
+        </div>
+
+        {/* Card Footer Interaction Bar */}
+        <div className="mt-4 pt-3 border-t border-gray-50 flex items-center justify-between text-[11px] text-gray-400 font-medium">
+          <span>{a.published_at ? new Date(a.published_at).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : "Recently"}</span>
+          <span className="text-red-500 font-bold opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 flex items-center gap-0.5">
+            Read <span className="text-xs">&rarr;</span>
+          </span>
+        </div>
+      </div>
+    </Link>
+  ))}
+</div>
               </>
             )}
           </>
         )}
       </main>
+<Footer />
 
-      <footer className="border-t border-gray-200 mt-12 py-8 text-center text-sm text-gray-400">
-        © {new Date().getFullYear()} Digital Newsroom · All rights reserved
-      </footer>
+      
     </div>
   );
 }

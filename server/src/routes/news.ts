@@ -12,9 +12,10 @@ function mediaUrl(req: Request, file?: Express.Multer.File): string | undefined 
 }
 
 // GET /api/news — public feed
-// Query params: ?category=slug  ?breaking=true  ?mine=true  ?page=1  ?limit=20
+// Query params: ?category=slug  ?breaking=true  ?mine=true  ?page=1  ?limit=20  ?search=keyword
 router.get('/', async (req: Request, res: Response) => {
-  const { category, breaking, mine, page = '1', limit = '20' } = req.query;
+  // 💡 FIXED: Extracted 'search' query parameter from incoming request
+  const { category, breaking, mine, search, page = '1', limit = '20' } = req.query;
   const offset = (Number(page) - 1) * Number(limit);
 
   let where = ['n.is_published = true'];
@@ -28,8 +29,13 @@ router.get('/', async (req: Request, res: Response) => {
     where.push(`n.is_breaking = true`);
   }
 
+  // 💡 FIXED: If a search keyword is provided, add case-insensitive matching rules
+  if (search && typeof search === 'string' && search.trim() !== '') {
+    params.push(`%${search.trim()}%`);
+    where.push(`(n.title ILIKE $${params.length} OR n.content ILIKE $${params.length} OR n.summary ILIKE $${params.length})`);
+  }
+
   // For authenticated users, allow ?mine=true
-  // (auth is optional on this route — check token if present)
   if (mine === 'true') {
     // handled separately below — requires auth
   }
@@ -109,8 +115,6 @@ router.get('/:id', async (req: Request, res: Response) => {
 });
 
 // POST /api/news — create article (multipart/form-data)
-// Fields: title, content, summary, category_id, is_breaking, is_published
-// Files:  image | video | audio  (mutually exclusive, one at a time)
 router.post(
   '/',
   authenticate,
@@ -180,7 +184,6 @@ router.patch(
   async (req: Request, res: Response) => {
     const { id } = req.params;
 
-    // Reporters can only edit their own
     const existing = await pool.query('SELECT * FROM news WHERE id = $1', [id]);
     if (!existing.rows[0]) return res.status(404).json({ error: 'Not found' });
     if (req.user!.role !== 'admin' && existing.rows[0].author_id !== req.user!.id) {
