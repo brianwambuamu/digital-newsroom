@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-gray-900 bg-white;
+  }
+  h1, h2, h3 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand hover:bg-brand-dark text-white font-semibold px-4 py-2 rounded transition-colors;
+  }
+  .btn-secondary {
+    @apply border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium px-4 py-2 rounded transition-colors;
+  }
+  .input-field {
+    @apply w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition-colors;
+  }
+  .badge-breaking {
+    @apply bg-brand text-white text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wide;
+  }
+}
