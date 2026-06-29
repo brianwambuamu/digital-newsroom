@@ -21,15 +21,15 @@ export default function DashboardHome() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <div className="bg-white rounded-xl border border-gray-200 p-4">
+        <div className="bg-white rounded-xl border border-gray-200 p-6">
           <p className="text-xs text-gray-500 font-medium uppercase">Role</p>
           <p className="text-xl font-bold text-gray-900 capitalize mt-1">{user?.role}</p>
         </div>
-        <Link to="/dashboard/news/create" className="bg-brand text-white rounded-xl p-4 hover:bg-brand-dark transition-colors">
+        <Link to="/dashboard/news/create" className="bg-indigo-600 text-white rounded-xl p-6 hover:bg-gray-900 transition-colors">
           <p className="text-xs font-medium uppercase opacity-75">Quick Action</p>
           <p className="text-xl font-bold mt-1">+ New Article</p>
         </Link>
-        <Link to="/dashboard/news" className="bg-white rounded-xl border border-gray-200 p-4 hover:border-brand transition-colors">
+        <Link to="/dashboard/news" className="bg-white rounded-xl border border-gray-200 p-6 hover:border-gray-900 transition-colors">
           <p className="text-xs text-gray-500 font-medium uppercase">Articles</p>
           <p className="text-xl font-bold text-gray-900 mt-1">{articles.length}+</p>
         </Link>
@@ -38,7 +38,7 @@ export default function DashboardHome() {
       <div className="bg-white rounded-xl border border-gray-200 p-4">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-semibold text-gray-900">Recent Articles</h2>
-          <Link to="/dashboard/news" className="text-sm text-brand hover:underline">View all →</Link>
+          <Link to="/dashboard/news" className="text-sm text-indigo-600 hover:underline">View all →</Link>
         </div>
         {articles.length === 0 ? (
           <p className="text-gray-400 text-sm text-center py-8">No articles yet.</p>
@@ -54,7 +54,7 @@ export default function DashboardHome() {
                     <span className="text-xs text-gray-400">{new Date(a.created_at).toLocaleDateString()}</span>
                   </div>
                 </div>
-                <Link to={`/dashboard/news/edit/${a.id}`} className="text-xs text-gray-400 hover:text-brand flex-shrink-0">Edit</Link>
+                <Link to={`/dashboard/news/edit/${a.id}`} className="text-xs text-gray-400 hover:text-gray-900 flex-shrink-0">Edit</Link>
               </div>
             ))}
           </div>
